@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://photon.komoot.io https://restapi.amap.com; worker-src 'self'; manifest-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org;">
+<title>地图选点</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"></head>
+<body><header><h1>地图选点</h1><select id="source" aria-label="地图来源"><option value="osm">OpenStreetMap</option><option value="amap">高德地图</option></select></header>
+<form id="keyForm" hidden><input type="password" id="key" placeholder="高德 Key（仅本次使用）" autocomplete="off"><button>使用 Key</button></form>
+<form id="search"><input id="term" type="search" required maxlength="80" placeholder="城市、地标或地址" aria-label="地名"><button>搜索</button></form>
+<select id="results" aria-label="搜索结果" hidden></select>
+<main><div id="map"></div><span id="cross" aria-hidden="true">＋</span></main>
+<footer><output id="coordinates"></output><form id="save"><input id="name" maxlength="80" placeholder="地点名称（可选）"><button>收藏</button></form>
+<select id="places" aria-label="本机收藏"></select><small id="status" role="status"></small><small id="cacheStatus">正在准备离线界面…</small></footer>
+<script src="vendor/leaflet.js"></script><script src="vendor/transform.js"></script><script src="browser.js"></script><script src="app.js"></script></body></html>
